@@ -7,8 +7,7 @@ A production-ready AI-powered market intelligence chatbot that provides real-tim
 **🌐 Live Deployments:**
 - **Chatbot API**: https://mcp-chatbot-production.up.railway.app
 - **MCP Server**: https://mcp-chatbot-production-f2f9.up.railway.app/mcp
-- **Frontend To Test**: https://mkt-wise-bot.lovable.app/
-
+- **Frontend To Test**: https://alpha-ask-chat.lovable.app
 ---
 
 ## 🎯 Project Summary
