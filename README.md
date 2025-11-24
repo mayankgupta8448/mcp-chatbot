@@ -758,10 +758,204 @@ This project demonstrates:
 - ✅ Comprehensive documentation
 - ✅ Modern best practices
 - ✅ Bonus features beyond requirements
+### 5. `get_market_summary()`
+Overview of major market indices.
+
+**Example:**
+```json
+{
+  "market_summary": {
+    "S&P 500": {
+      "symbol": "^GSPC",
+      "value": 4567.89,
+      "change": 23.45,
+      "change_percent": 0.52,
+      "high": 4589.12,
+      "low": 4545.67
+    },
+    "Dow Jones Industrial Average": { ... },
+    "NASDAQ Composite": { ... },
+    "Russell 2000": { ... }
+  }
+}
+```
+
+---
+
+## 🚀 Deployment Details
+
+### Railway Configuration
+
+**Chatbot Backend:**
+- **URL**: https://mcp-chatbot-production.up.railway.app
+- **Port**: 8080 (auto-assigned by Railway)
+- **Build**: Docker (Dockerfile)
+- **Health Check**: `/health` endpoint
+- **Auto-restart**: Enabled
+
+**MCP Server:**
+- **URL**: https://mcp-chatbot-production-f2f9.up.railway.app/mcp
+- **Port**: 8000 (auto-assigned by Railway)
+- **Build**: Docker (Dockerfile)
+- **Transport**: Streamable HTTP
+- **Endpoint**: `/mcp` (MCP protocol)
+
+### Docker Images
+Both services use Python 3.11 slim images:
+```dockerfile
+FROM python:3.11-slim
+# Optimized for production
+# Includes health checks
+# Runs as non-root user
+```
+
+---
+
+## 💡 Example Use Cases
+
+### 1. Portfolio Tracking
+```bash
+curl -X POST https://mcp-chatbot-production.up.railway.app/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "I own Apple, Tesla, and Amazon. How are they performing today?",
+    "session_id": "portfolio-tracker"
+  }'
+```
+
+### 2. Investment Research
+```bash
+# Multi-turn conversation
+curl -X POST https://mcp-chatbot-production.up.railway.app/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Tell me about NVIDIA stock",
+    "session_id": "research-123"
+  }'
+
+curl -X POST https://mcp-chatbot-production.up.railway.app/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What news is there about AI chip demand?",
+    "session_id": "research-123"
+  }'
+
+curl -X POST https://mcp-chatbot-production.up.railway.app/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Compare it to AMD",
+    "session_id": "research-123"
+  }'
+```
+
+### 3. Market Monitoring
+```bash
+curl -X POST https://mcp-chatbot-production.up.railway.app/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Give me a market overview and the latest financial news"
+  }'
+```
+
+---
+
+## 🎓 What I Learned
+
+### Technical Skills
+- **MCP Architecture**: Building modular, reusable AI tool servers
+- **LangGraph**: Creating agentic workflows with state management
+- **Async Python**: Handling concurrent operations efficiently
+- **API Design**: RESTful principles and streaming protocols
+- **Caching Strategies**: Optimizing performance with Redis
+- **Rate Limiting**: Implementing token bucket algorithm
+- **Docker & Deployment**: Containerization and cloud deployment
+- **Error Handling**: Graceful degradation and user-friendly errors
+
+### Design Patterns
+- **Separation of Concerns**: MCP server vs chatbot backend
+- **Microservices**: Independent, scalable services
+- **Context Managers**: Python's `async with` for resource cleanup
+- **Middleware Pattern**: Rate limiting, CORS, error handling
+- **Observer Pattern**: Streaming with SSE
+
+### Best Practices
+- **Environment Variables**: Never hardcode secrets
+- **Logging**: Comprehensive logging for debugging
+- **Health Checks**: Monitoring service availability
+- **Documentation**: Clear README and API docs
+- **Testing**: curl commands for easy verification
+
+---
+
+## 📁 Project Structure
+
+```
+mcp-chatbot/
+├── chatbot-backend/              # FastAPI chatbot service
+│   ├── agent/
+│   │   ├── graph.py             # LangGraph agent
+│   │   └── state.py             # State schema
+│   ├── mcp_client/
+│   │   └── client.py            # MCP client wrapper
+│   ├── utils/
+│   │   ├── cache.py             # Redis caching
+│   │   ├── rate_limiter.py      # Rate limiting
+│   │   └── redis_client.py      # Redis connection
+│   ├── main.py                  # FastAPI app
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env
+├── mcp_server_remote.py         # Remote MCP server
+├── mcp_server.py                # Local MCP server (stdio)
+├── requirements.txt
+├── Dockerfile
+└── README.md                    # This file!
+```
+
+---
+
+## 🤝 Contributing & Feedback
+This project was built for an internship selection process. Feedback and suggestions are welcome!
+
+**Contact:**
+- **GitHub**: https://github.com/mayankgupta8448
+
+---
+
+## 📜 License
+Educational project for internship selection process.
+
+---
+
+## 🙏 Acknowledgments
+- **Anthropic** - For the Model Context Protocol (MCP)
+- **LangChain/LangGraph** - For agentic workflow framework
+- **OpenAI** - For GPT-4 API
+- **Railway** - For free hosting tier
+- **Yahoo Finance** - For stock market data
+- **NewsAPI** - For financial news
+
+---
+
+## 📚 Additional Resources
+- **MCP Documentation**: https://modelcontextprotocol.io/
+- **LangGraph Docs**: https://langchain-ai.github.io/langgraph/
+- **FastAPI Docs**: https://fastapi.tiangolo.com/
+- **Railway Docs**: https://docs.railway.app/
+
+---
+
+## ✨ Final Notes
+This project demonstrates:
+- ✅ Full-stack AI application development
+- ✅ Production-ready architecture
+- ✅ Clean, maintainable code
+- ✅ Comprehensive documentation
+- ✅ Modern best practices
+- ✅ Bonus features beyond requirements
 
 **Ready for production use and easy to extend with more MCP tools!** 🚀
 
 ---
 
-**Built with ❤️ using Python, FastAPI, LangGraph, and MCP**#   m c p - c h a t b o t  
- 
+**Built with ❤️ using Python, FastAPI, LangGraph, and MCP**
